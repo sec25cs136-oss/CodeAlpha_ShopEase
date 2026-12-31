@@ -1,23 +1,196 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login - ShopEase</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | ShopEase</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf8f4;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 45px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px #0000000d;
+            border: 1px solid #eee8df;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: #29251f;
+            margin-bottom: 30px;
+        }
+
+        .logo span {
+            color: #a58a65;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+            color: #29251f;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* DJANGO FORM FIELDS */
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        form label {
+            display: block;
+            color: #444;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        form input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #e5ded3;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            background: #fdfcfb;
+        }
+
+        form input:focus {
+            border-color: #a58a65;
+            box-shadow: 0 0 0 3px #a58a651a;
+        }
+
+        form ul {
+            color: #b33;
+            font-size: 12px;
+            padding-left: 20px;
+            margin-top: 5px;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: #29251f;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .login-button:hover {
+            background: #a58a65;
+        }
+
+        .register-text {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-top: 25px;
+        }
+
+        .register-text a {
+            color: #a58a65;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .register-text a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            color: #777;
+            text-decoration: none;
+            font-size: 13px;
+            margin-top: 22px;
+        }
+
+        .back-home:hover {
+            color: #29251f;
+        }
+
+        @media(max-width: 480px) {
+            .login-container {
+                padding: 35px 25px;
+            }
+        }
+
+    </style>
 </head>
-<body style="font-family:Arial;background:#f5f5f5;padding:40px;">
-    <div style="background:white;padding:30px;max-width:400px;margin:auto;border-radius:12px;">
-        <h1>Welcome Back!</h1>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">
+            ShopEase<span>.</span>
+        </div>
+
+        <div class="welcome">
+            <h1>Welcome Back! ♡</h1>
+            <p>Login to continue your shopping journey.</p>
+        </div>
 
         <form method="POST">
+
             {% csrf_token %}
+
             {{ form.as_p }}
-            <button type="submit">Login</button>
+
+            <button type="submit" class="login-button">
+                Login to My Account →
+            </button>
+
         </form>
 
-        <p>Don't have an account?
-            <a href="{% url 'register' %}">Register</a>
+        <p class="register-text">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create Account</a>
         </p>
-        <a href="{% url 'home' %}">Back to Home</a>
+
+        <a href="{% url 'home' %}" class="back-home">
+            ← Back to Home
+        </a>
+
     </div>
+
 </body>
 </html>

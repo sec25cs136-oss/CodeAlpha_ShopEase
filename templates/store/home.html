@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,23 +15,29 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f8f8f8;
-            color: #222;
+            background: #faf9f6;
+            color: #29251f;
         }
+
+        /* HEADER */
 
         header {
             background: white;
-            padding: 20px 7%;
+            padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 10px #00000010;
+            box-shadow: 0 3px 15px #0000000a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .logo {
-            font-size: 27px;
+            font-size: 28px;
             font-weight: bold;
-            color: #7c3aed;
+            color: #29251f;
+            letter-spacing: -1px;
         }
 
         nav {
@@ -44,49 +49,115 @@
 
         nav a {
             text-decoration: none;
-            color: #333;
+            color: #444;
             font-size: 14px;
+            transition: 0.3s;
         }
 
         nav a:hover {
-            color: #7c3aed;
+            color: #a58a65;
+        }
+
+        nav span {
+            font-size: 14px;
+            color: #777;
+        }
+
+        nav form {
+            margin: 0;
         }
 
         nav button {
             border: none;
-            background: #7c3aed;
+            background: #29251f;
             color: white;
-            padding: 9px 15px;
-            border-radius: 5px;
+            padding: 10px 18px;
+            border-radius: 25px;
             cursor: pointer;
+            transition: 0.3s;
         }
+
+        nav button:hover {
+            background: #a58a65;
+        }
+
+        /* HERO SECTION */
 
         .hero {
             margin: 30px 7%;
-            padding: 65px 45px;
-            border-radius: 15px;
-            background: linear-gradient(120deg, #ede9fe, #fce7f3);
+            padding: 75px 50px;
+            border-radius: 18px;
+            background: linear-gradient(120deg, #eee8df, #faf8f4);
         }
 
         .hero h1 {
-            font-size: 42px;
+            font-size: 45px;
             margin-bottom: 15px;
+            color: #29251f;
         }
 
         .hero p {
-            color: #555;
+            color: #777;
             font-size: 17px;
             margin-bottom: 25px;
         }
 
         .hero a {
             display: inline-block;
-            background: #7c3aed;
+            background: #29251f;
             color: white;
             padding: 13px 25px;
-            border-radius: 6px;
+            border-radius: 25px;
             text-decoration: none;
+            transition: 0.3s;
         }
+
+        .hero a:hover {
+            background: #a58a65;
+        }
+
+        /* SEARCH BAR */
+
+        .search-section {
+            padding: 15px 7% 25px;
+        }
+
+        .search-box {
+            max-width: 650px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 1px solid #e8e1d7;
+            border-radius: 30px;
+            padding: 5px 8px 5px 20px;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 12px;
+            font-size: 14px;
+            background: transparent;
+            min-width: 0;
+        }
+
+        .search-box button {
+            background: #29251f;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #a58a65;
+        }
+
+        /* PRODUCTS SECTION */
 
         .products-section {
             padding: 25px 7% 60px;
@@ -111,35 +182,39 @@
             gap: 25px;
         }
 
+        /* PRODUCT CARD */
+
         .product-card {
             background: white;
-            border-radius: 12px;
+            border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 3px 15px #0000000d;
+            border: 1px solid #eee9e1;
+            box-shadow: 0 4px 18px #00000008;
             transition: 0.3s;
         }
 
         .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 22px #00000015;
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px #00000012;
         }
 
         .product-card img {
             width: 100%;
-            height: 220px;
+            height: 230px;
             object-fit: cover;
-            background: #eee;
+            background: #f3f0eb;
         }
 
         .product-info {
-            padding: 18px;
+            padding: 20px;
         }
 
         .category {
-            color: #7c3aed;
+            color: #a58a65;
             font-size: 12px;
             font-weight: bold;
             text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .product-info h3 {
@@ -157,32 +232,56 @@
             font-size: 20px;
             font-weight: bold;
             margin: 15px 0;
+            color: #29251f;
         }
 
         .product-info button {
             width: 100%;
-            padding: 12px;
-            background: #7c3aed;
+            padding: 13px;
+            background: #29251f;
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 25px;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         .product-info button:hover {
-            background: #5b21b6;
+            background: #a58a65;
         }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            color: #777;
+            padding: 30px;
+            grid-column: 1 / -1;
+        }
+
+        /* FOOTER */
 
         footer {
-            background: #222;
+            background: #29251f;
             color: white;
             text-align: center;
-            padding: 25px;
+            padding: 30px;
         }
 
+        footer p {
+            color: #e4ded5;
+        }
+
+        /* MOBILE RESPONSIVE */
+
         @media(max-width: 600px) {
+
             header {
                 flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                justify-content: center;
                 gap: 15px;
             }
 
@@ -193,45 +292,112 @@
             .hero h1 {
                 font-size: 30px;
             }
+
+            .search-box {
+                padding-left: 10px;
+            }
+
+            .search-box button {
+                padding: 11px 15px;
+            }
+
+            .products-section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
         }
+
     </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
+
     <div class="logo">ShopEase.</div>
 
     <nav>
+
         <a href="{% url 'home' %}">Home</a>
+
         <a href="#products">Products</a>
+
         <a href="{% url 'cart' %}">My Cart</a>
 
         {% if user.is_authenticated %}
+
             <span>Hi, {{ user.username }}</span>
+
             <form method="POST" action="{% url 'logout' %}">
                 {% csrf_token %}
                 <button type="submit">Logout</button>
             </form>
+
         {% else %}
+
             <a href="{% url 'login' %}">Login</a>
+
             <a href="{% url 'register' %}">Register</a>
+
         {% endif %}
+
     </nav>
+
 </header>
 
+
+<!-- HERO SECTION -->
+
 <section class="hero">
+
     <h1>Discover Your Style.</h1>
-    <p>Explore amazing products at prices you'll love.</p>
+
+    <p>
+        Find your favourites. Shop your way.
+        Explore amazing products at prices you'll love.
+    </p>
+
     <a href="#products">Shop Now →</a>
+
 </section>
+
+
+<!-- SEARCH BAR -->
+
+<section class="search-section">
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="productSearch"
+            placeholder="Search for products..."
+            onkeyup="searchProducts()"
+        >
+
+        <button type="button" onclick="searchProducts()">
+            Search
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PRODUCTS SECTION -->
 
 <section class="products-section" id="products">
 
     <div class="section-heading">
+
         <h2>Our Products</h2>
+
         <p>Find something you love from our collection.</p>
+
     </div>
+
 
     <div class="product-grid">
 
@@ -240,11 +406,18 @@
         <div class="product-card">
 
             {% if product.image %}
+
                 <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
             {% else %}
-                <img src="https://placehold.co/400x300?text=Product"
-                     alt="Product image">
+
+                <img
+                    src="https://placehold.co/400x300?text=Product"
+                    alt="Product image"
+                >
+
             {% endif %}
+
 
             <div class="product-info">
 
@@ -258,13 +431,18 @@
 
                 <div class="price">₹{{ product.price }}</div>
 
+
                 <form method="POST"
                       action="{% url 'add_to_cart' product.id %}">
+
                     {% csrf_token %}
+
                     <button type="submit">Add to Cart</button>
+
                 </form>
 
             </div>
+
         </div>
 
         {% empty %}
@@ -273,13 +451,90 @@
 
         {% endfor %}
 
+
+        <p class="no-results" id="noResults">
+            Sorry! No matching products found.
+        </p>
+
     </div>
+
 </section>
 
+
+<!-- FOOTER -->
+
 <footer>
+
     <p>© 2026 ShopEase. All Rights Reserved.</p>
-    <p style="margin-top:8px;">Your Everyday Shopping Destination.</p>
+
+    <p style="margin-top:8px;">
+        Your Everyday Shopping Destination.
+    </p>
+
 </footer>
+
+
+<!-- PRODUCT SEARCH JAVASCRIPT -->
+
+<script>
+
+    function searchProducts() {
+
+        let input = document.getElementById("productSearch");
+
+        let filter = input.value.toLowerCase();
+
+        let products = document.getElementsByClassName("product-card");
+
+        let found = 0;
+
+        for (let i = 0; i < products.length; i++) {
+
+            let productName = products[i]
+                .getElementsByTagName("h3")[0]
+                .innerText.toLowerCase();
+
+            let productCategory = products[i]
+                .getElementsByClassName("category")[0]
+                .innerText.toLowerCase();
+
+            let productDescription = products[i]
+                .getElementsByClassName("description")[0]
+                .innerText.toLowerCase();
+
+            if (
+                productName.includes(filter) ||
+                productCategory.includes(filter) ||
+                productDescription.includes(filter)
+            ) {
+
+                products[i].style.display = "";
+
+                found++;
+
+            } else {
+
+                products[i].style.display = "none";
+
+            }
+
+        }
+
+        let noResults = document.getElementById("noResults");
+
+        if (found === 0) {
+
+            noResults.style.display = "block";
+
+        } else {
+
+            noResults.style.display = "none";
+
+        }
+
+    }
+
+</script>
 
 </body>
 </html>

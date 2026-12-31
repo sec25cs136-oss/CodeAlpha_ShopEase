@@ -1,63 +1,278 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Order Successful - ShopEase</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Confirmed | ShopEase</title>
+
     <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: #f5f5f5;
+            background: #faf8f4;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            margin: 0;
+            padding: 20px;
+            color: #29251f;
         }
+
         .container {
             background: white;
-            padding: 40px;
-            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            padding: 45px 35px;
+            border-radius: 22px;
             text-align: center;
-            max-width: 450px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 1px solid #eee8df;
+            box-shadow: 0 10px 35px #0000000d;
         }
+
+        /* LOGO */
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: #a58a65;
+        }
+
+        /* SUCCESS ICON */
+
         .success {
-            font-size: 65px;
-            color: green;
+            width: 85px;
+            height: 85px;
+            background: #f2eee5;
+            color: #a58a65;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 45px;
+            font-weight: bold;
+            margin: 0 auto 25px;
+            animation: pop 0.6s ease;
         }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* HEADING */
+
         h1 {
-            color: #198754;
+            font-size: 27px;
+            margin-bottom: 12px;
+            color: #29251f;
         }
+
+        .message {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        /* ORDER DETAILS */
+
+        .order-details {
+            background: #faf8f4;
+            padding: 22px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-row span:first-child {
+            color: #888;
+        }
+
+        .detail-row span:last-child {
+            font-weight: bold;
+            color: #29251f;
+            text-align: right;
+        }
+
+        .total-row {
+            border-top: 1px solid #e5ded3;
+            padding-top: 16px;
+            font-size: 18px;
+        }
+
+        .total-row span:last-child {
+            color: #a58a65;
+        }
+
+        /* DELIVERY MESSAGE */
+
+        .delivery-message {
+            background: #f7f3eb;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 13px;
+            color: #777;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* BUTTON */
+
         .button {
-            display: inline-block;
-            background: #222;
+            display: block;
+            background: #29251f;
             color: white;
-            padding: 12px 25px;
+            padding: 15px;
             text-decoration: none;
-            border-radius: 6px;
-            margin-top: 20px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
         }
+
+        .button:hover {
+            background: #a58a65;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 480px) {
+
+            .container {
+                padding: 35px 22px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+        }
+
     </style>
+
 </head>
+
+
 <body>
 
-<div class="container">
-    <div class="success">✓</div>
+    <div class="container">
 
-    <h1>Order Placed Successfully!</h1>
+        <!-- LOGO -->
 
-    <p>Thank you for shopping with ShopEase.</p>
+        <div class="logo">
+            ShopEase<span>.</span>
+        </div>
 
-    <h3>Order ID: #{{ order.id }}</h3>
 
-    <h2>Total: ₹{{ order.total_amount }}</h2>
+        <!-- SUCCESS ICON -->
 
-    <p>Your order has been received successfully.</p>
+        <div class="success">
+            ✓
+        </div>
 
-    <a href="{% url 'home' %}" class="button">
-        Continue Shopping
-    </a>
-</div>
+
+        <!-- SUCCESS MESSAGE -->
+
+        <h1>Yay! Order Placed!</h1>
+
+        <p class="message">
+            Thank you for shopping with ShopEase! ♡
+            Your order has been received successfully.
+        </p>
+
+
+        <!-- ORDER DETAILS -->
+
+        <div class="order-details">
+
+            <div class="detail-row">
+
+                <span>Order ID</span>
+
+                <span>#{{ order.id }}</span>
+
+            </div>
+
+
+            <div class="detail-row total-row">
+
+                <span>Total Amount</span>
+
+                <span>₹{{ order.total_amount }}</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- DELIVERY MESSAGE -->
+
+        <div class="delivery-message">
+
+            ♡ Your order is now confirmed.
+            We hope you love your purchase!
+
+        </div>
+
+
+        <!-- CONTINUE SHOPPING -->
+
+        <a href="{% url 'home' %}" class="button">
+            Continue Shopping →
+        </a>
+
+
+        <p class="footer">
+            © 2026 ShopEase. Made with ♡ for you.
+        </p>
+
+    </div>
 
 </body>
+
 </html>
+
+
